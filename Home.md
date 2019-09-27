@@ -15,7 +15,7 @@ The National Library of the Netherlands boasts a large collection of digitized n
 
 These images and more are exposed by our flagship digitized content website [Delpher](https://www.delpher.nl/nl/kranten/view?query=%22koninklijke+bibliotheek%22+topstuk&coll=ddd&maxperpage=10&identifier=ABCDDD%3A010866141%3Ampeg21%3Aa0799&resultsidentifier=ABCDDD%3A010866141%3Ampeg21%3Aa0799).
 
-![Delpher](delpher.png)
+![Delpher](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/delpher.png)
 
 Access images for the web are decoded on-the-fly via client requests.
 
@@ -60,10 +60,10 @@ Faulty response statuses were not filtered out in order to mimic reality as clos
 An eight-hour 'Soak'-test was run with jmeter on the new openjpeg service primarily to test the stable continuity of the cifs+samba mounts. 
 
 The first image shows the requests per second (rps) spawned by jmeter:
-![Requests per second reported by jmeter](soaktest-1.png "Requests per second reported by jmeter")
+![Requests per second reported by jmeter](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/soaktest-1.png "Requests per second reported by jmeter")
 
 The second image shows response-times. 
-![Response times reported by jmeter](soaktest-2.png "Response times reported by jmeter")
+![Response times reported by jmeter](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/soaktest-2.png "Response times reported by jmeter")
 
 Except for a slight rise in response-times once rps was ramped up, no worrying measurements were observed.
 
@@ -78,30 +78,30 @@ The third image in each series reports the cpu usage measured by Nagios.
 An average of 10 rps kept CPU usage within acceptable bounds. As expected, the average of 20 rps stressed the CPUs above acceptable criteria. 
 
 Requests per second (rps) spawned by jmeter averaging 10 rps:
-![Requests per second (rps) spawned by jmeter averaging 10 rps](loadtest-2.1.png "Requests per second (rps) spawned by jmeter averaging 10 rps")
+![Requests per second (rps) spawned by jmeter averaging 10 rps](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-2.1.png "Requests per second (rps) spawned by jmeter averaging 10 rps")
 
 Response times in the corresponding timeframe at 10rps:
-![Response times in the corresponding timeframe at 10rps](loadtest-2.2.png "Response times in the corresponding timeframe at 10rps")
+![Response times in the corresponding timeframe at 10rps](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-2.2.png "Response times in the corresponding timeframe at 10rps")
 
 CPU load in the corresponding timeframe at 10rps:
-![CPU load in the corresponding timeframe at 10rps](loadtest-2.3.png "CPU load in the corresponding timeframe at 10rps")
+![CPU load in the corresponding timeframe at 10rps](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-2.3.png "CPU load in the corresponding timeframe at 10rps")
 
 Requests per second (rps) spawned by jmeter averaging 20 rps:
-![Requests per second (rps) spawned by jmeter averaging 20 rps](loadtest-1.1.png "Requests per second (rps) spawned by jmeter averaging 20 rps")
+![Requests per second (rps) spawned by jmeter averaging 20 rps](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-1.1.png "Requests per second (rps) spawned by jmeter averaging 20 rps")
 
 Response times in the corresponding timeframe at 20rps:
-![Response times in the corresponding timeframe at 20rps](loadtest-1.2.png "Response times in the corresponding timeframe at 20rps")
+![Response times in the corresponding timeframe at 20rps](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-1.2.png "Response times in the corresponding timeframe at 20rps")
 
 CPU load in the corresponding timeframe at 20rps:
-![CPU load in the corresponding timeframe at 20rps](loadtest-1.3.png "CPU load in the corresponding timeframe at 20rps")
+![CPU load in the corresponding timeframe at 20rps](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-1.3.png "CPU load in the corresponding timeframe at 20rps")
 
 The same 10rps load-test was also run against all 6 production nodes behind the load-balancer to get an early indication of performance expressed in response times when compared with the new openjpeg solution. The - quite promising - results are reported below. 
 
 Comparative load-test firing at production first, proof-of-concept openjpeg version second:
-![Comparative load-test firing at production first, proof-of-concept openjpeg version second](loadtest-comparing-poc-to-prod-1.png "Comparative load-test firing at production first, proof-of-concept openjpeg version second")
+![Comparative load-test firing at production first, proof-of-concept openjpeg version second](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-comparing-poc-to-prod-1.png "Comparative load-test firing at production first, proof-of-concept openjpeg version second")
 
 Comparative load-test firing at proof-of-concept openjpeg version first, production second:
-![Comparative load-test firing at proof-of-concept openjpeg version first, production second](loadtest-comparing-poc-to-prod-2.png "Comparative load-test firing at proof-of-concept openjpeg version first, production second")
+![Comparative load-test firing at proof-of-concept openjpeg version first, production second](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/loadtest-comparing-poc-to-prod-2.png "Comparative load-test firing at proof-of-concept openjpeg version first, production second")
 
 As can be observed in these numbers, the jvm's garbage collection strategy in the production environment might be suboptimal under considerable load as compared to the jvm's in the proof-of-concept environment.
 
@@ -109,16 +109,16 @@ As can be observed in these numbers, the jvm's garbage collection strategy in th
 A stress test was run against both the new openjpeg environment and a single node of the original solution with the same memory settings (12GB OS memory / 2x 4GB JVM) and 4 CPUs. The only difference was a load-balancer proxying traffic to the single node of the old solution, due to security restrictions on the server running the old software.
 
 RPS used in the 2:30 minute time window:
-![RPS used in the 2:30 minute time window](stresstest-rampup.png "RPS used in the 2:30 minute time window")
+![RPS used in the 2:30 minute time window](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/stresstest-rampup.png "RPS used in the 2:30 minute time window")
 
 Response times of the new openjpeg solution. Response times start to dramatically rise at the 1:30 minute threshold (at the start of the 30rps ramp):
-![Response times of the new openjpeg solution](stresstest-poc.png "Response times of the new openjpeg solution")
+![Response times of the new openjpeg solution](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/stresstest-poc.png "Response times of the new openjpeg solution")
 
 Response times of the original solution. In this case the response times start showing very erratic pattern at the same 1:30 minute threshold due to connection failures reported by the load-balancer, as seen in the following image:
-![Response times of the original solution](stresstest-acc.png "Response times of the original solution")
+![Response times of the original solution](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/stresstest-acc.png "Response times of the original solution")
 
 Protective influence of the load-balancer refusing connections at heavy loads:
-![load-balancer refusing connections at heavy loads](stresstest-acc1.png "load-balancer refusing connections at heavy loads")
+![load-balancer refusing connections at heavy loads](https://raw.githubusercontent.com/KBNLresearch/openjpeg-decoder-service/master/report/stresstest-acc1.png "load-balancer refusing connections at heavy loads")
 
 
 ## Qualitative comparisons
