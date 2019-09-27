@@ -29,7 +29,7 @@ Currently we are migrating the entire software-park from Jboss Application Serve
 This offered the opportunity to test a new solution for the jp2 decoder exposed by our imaging service: openjpeg 2.3
 
 ## History
-The National Library of the Netherlands was an early adopter of the new jp2 technology, at a time when standards for imaging API's like IIIF were not available. Over a period of approximately 12 years multiple websites were built as clients of the aforementioned imaging service. This makes the choice for a (more) standardized solution like IIP-image or Cantaloupe less cost-effective than building a backward compatible API shim for the .jp2 new decoder. In order to be more future-proof, the new solution aims to also support the most recent IIIF image API 2.1.X. 
+The National Library of the Netherlands was an early adopter of the new jp2 technology, at a time when standards for imaging API's like IIIF were not available. Over a period of approximately 12 years multiple websites were built as clients of the aforementioned imaging service. This makes the choice for a (more) standardized solution like IIP-image or Cantaloupe less cost-effective than building a backward compatible API shim for the .jp2 new decoder. In order to be more future-proof, the new solution aims to also support a recent IIIF image API version (currentlye 2.1) at level 1. 
 
 The move to open-source was also motivated by the potential of scaling out, without extra licence cost. 
 
