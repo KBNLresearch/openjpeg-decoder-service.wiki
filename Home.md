@@ -1,5 +1,7 @@
 # KB - National Library of the Netherlands Moving to openjpeg for dynamic image processing
-This report was written june 17th 2019 when the internal version of this tool was being stress- and load-tested at the KB - National Library of the Netherlands. As of this week, the openjpeg-decoder-service hosted on this [github repository](https://github.com/KBNLresearch/openjpeg-decoder-service) is running production and can be seen in action at for instance the website [Delpher](https://www.delpher.nl/nl/kranten/view?query=%22koninklijke+bibliotheek%22+topstuk&coll=ddd&maxperpage=10&identifier=ABCDDD%3A010866141%3Ampeg21%3Aa0799&resultsidentifier=ABCDDD%3A010866141%3Ampeg21%3Aa0799).
+This report was written June 17th 2019 when the internal version of this tool was being stress- and load-tested at the KB - National Library of the Netherlands. 
+
+As of this week, September 23rd 2019, the openjpeg-decoder-service hosted on this [github repository](https://github.com/KBNLresearch/openjpeg-decoder-service) is running production and can be seen in action at for instance the website [Delpher](https://www.delpher.nl/nl/kranten/view?query=%22koninklijke+bibliotheek%22+topstuk&coll=ddd&maxperpage=10&identifier=ABCDDD%3A010866141%3Ampeg21%3Aa0799&resultsidentifier=ABCDDD%3A010866141%3Ampeg21%3Aa0799).
 
 # The original report
 
